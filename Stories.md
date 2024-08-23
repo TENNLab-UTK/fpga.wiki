@@ -55,7 +55,7 @@ The typical primary goal of these users: **solve a problem in the "real world" w
 
 With a good grasp of the pool of neuromorphic technology personas, we can proceed to tell some stories about their neuromorphic journies.
 
-### Hanna "the Hobbyist" and Her Harmonica
+### Hanna the Hobbyist and Her Harmonica
 
 #### Who is she?
 
@@ -75,8 +75,30 @@ From what she did with training, Hanna has her PyFramework app agent ready to tu
 
 #### What should her workflow look like?
 
-Hanna should simply have to connect the board to her workstation via USB, install the library, and swap to an `fpga.Processor`. Everything else about how she does her experimentation should be as close to the same as possible. The workflow should provide some power and resource utilization estimates for her, so she can get an idea of how much room she has for FFT and signal generation cores on that particular hardware.
+Hanna should simply have to connect the board to her workstation via USB, install the EDA tool and our library, and swap to an `fpga.Processor`. Everything else about how she does her experimentation should be as close to the same as possible. The workflow should provide some power and resource utilization estimates for her, so she can get an idea of how much room she has for FFT and signal generation cores on that particular hardware, but it's likely not crucial for most hobbyists.
 
 #### Are we there yet? What's missing?
 
 We are *mostly* there in terms of pipeline (but not that particular hardware support). Currently Hanna would be able to perform the proof of concept, but would have to manually open the EDA tool to examine power estimates and resource utilization.
+
+### Renato the Researcher and His RISP-brained Rulers
+
+(The following may be a stretch as this author is not a proper researcher.)
+
+Renato is interested in the capability of spiking networks to behave strategically. He uses or designs a simplified version of a Grand Strategy Game in order to test how the networks fare against the traditional rules-based game AI, as well as one another given different network parameters. Renato sets up spike encoders to translate information from the game/simulation environment, decoders to translate the network output spikes into ruler decisions, and a fitness function based on the rank of the network's nation relative to the rank at the start of the exercise. With just a single, albeit large, RISP network running against the rules-based AI agents in the sim, his workstation or development server can comfortably keep pace.
+
+However, now Renato wants to evaluate dozens, perhaps hundreds of agents simultaneously, and for longer time periods. Why? He notices a pattern that networks trained in one phase of the simulation often perform significantly worse in other phases, and the brief time slices do not adequately reward or punish the network for actions with long-term effects (forming alliances and/or rivalries, debt investing, overextension, etc.). Renato is also concerned that the networks are simply exploiting weaknesses in the rules-based AI and thus wants to field more neuromorphic and perhaps some deep-learning networks. There's only one issue: that is a whole lot of compute, possibly so much that he would have to consider multiple nodes, and he's not that technical, and the department needs them for something else... Thankfully, the powers that be tell him they can spare a bit more material funding for his research, but they want him to meet that paper deadline. Desperate for acceleration solutions on a good chunk of budget, but not a whole lot of time, our hero discovers the open-source Neuromorphic FPGA library.
+
+#### What does he have?
+
+Armed with the department credit card, and after carefully estimating the resource utilizations for his networks, Renalto selects a [DE10-Pro](http://de10-pro.terasic.com) for its comfortably massive 2.8M Logic Element count. His backup plan, if funds were tight, was to use some [cloud-based FPGA acceleration](https://aws.amazon.com/ec2/instance-types/f1/)
+
+Like Hanna, Renalto has everything ready to feed spikes in and get spikes out. He just needs a way to run ludicrous amounts of data through these networks.
+
+#### What should his workflow look like?
+
+What Renalto does not have is *time*. Like Hanna's workflow, his should largely be "plug and play" aside from switching to the `fpga` namespace.
+
+#### Are we there yet? What's missing?
+
+In a word, **no**. We need a way of moving data through our existing AXI-Stream processor via PCIe. @BGull00 is currently working on the first cut of a Direct Memory Access interface, but it is primarily for on-SoC AXI bus data movement. Additionally, what we need to do for a cross-platform solution to this problem remains to be discussed. The cloud-based compute option is not even in its infancy.
