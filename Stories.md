@@ -85,7 +85,9 @@ We are *mostly* there in terms of pipeline (but not that particular hardware sup
 
 (The following may be a stretch as this author is not a proper researcher.)
 
-Renato is interested in the capability of spiking networks to behave strategically. He uses or designs a simplified version of a Grand Strategy Game in order to test how the networks fare against the traditional rules-based game AI, as well as one another given different network parameters. Renato sets up spike encoders to translate information from the game/simulation environment, decoders to translate the network output spikes into ruler decisions, and a fitness function based on the rank of the network's nation relative to the rank at the start of the exercise. With just a single, albeit large, RISP network running against the rules-based AI agents in the sim, his workstation or development server can comfortably keep pace.
+### Who is he?
+
+Renato is a researcher interested in the capability of spiking networks to behave strategically. He uses or designs a simplified version of a Grand Strategy Game in order to test how the networks fare against the traditional rules-based game AI, as well as one another given different network parameters. Renato sets up spike encoders to translate information from the game/simulation environment, decoders to translate the network output spikes into ruler decisions, and a fitness function based on the rank of the network's nation relative to the rank at the start of the exercise. With just a single, albeit large, RISP network running against the rules-based AI agents in the sim, his workstation or development server can comfortably keep pace.
 
 #### What is he trying to do?
 
