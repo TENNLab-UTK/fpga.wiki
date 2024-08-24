@@ -100,14 +100,14 @@ There's only one issue: that is a whole lot of compute, possibly so much that he
 
 #### What does he have?
 
-Armed with the department credit card, and after carefully estimating the resource utilizations for his networks, Renalto selects a [DE10-Pro](http://de10-pro.terasic.com) for its comfortably massive 2.8M Logic Element count. His backup plan, if funds were tight, was to use some [cloud-based FPGA acceleration](https://aws.amazon.com/ec2/instance-types/f1/)
+Armed with the department credit card, and after carefully estimating the resource utilizations for his networks, Renato selects a [DE10-Pro](http://de10-pro.terasic.com) for its comfortably massive 2.8M Logic Element count. His backup plan, if funds were tight, was to use some [cloud-based FPGA acceleration](https://aws.amazon.com/ec2/instance-types/f1/)
 
-Like Hanna, Renalto has everything ready to feed spikes in and get spikes out. He just needs a way to run ludicrous amounts of data through these networks.
+Like Hanna, Renato has everything ready to feed spikes in and get spikes out. He just needs a way to run ludicrous amounts of data through these networks.
 
 #### What should his workflow look like?
 
-What Renalto does not have is *time*. Like Hanna's workflow, his should largely be "plug and play" aside from switching to the `fpga` namespace.
+What Renato does not have is *time*. Like Hanna's workflow, his should largely be "plug and play" aside from switching to the `fpga` namespace.
 
 #### Are we there yet? What's missing?
 
-In a word, **no**. We need a way of moving data through our existing AXI-Stream processor via PCIe. @BGull00 is currently working on the first cut of a Direct Memory Access interface, but it is primarily for on-SoC AXI bus data movement. Additionally, what we need to do for a cross-platform solution to this problem remains to be discussed. The cloud-based compute option is not even in its infancy.
+In a word, **no**. We need a way of moving data through our existing AXI-Stream processor via PCIe. @BGull00 is currently working on the first cut of a Direct Memory Access interface, but it is primarily for on-SoC AXI bus data movement. Additionally, what we need to do for a cross-platform solution to this problem remains to be discussed. The cloud-based compute option is not even in its infancy; it has barely been conceived.
