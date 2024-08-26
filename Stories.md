@@ -126,7 +126,7 @@ To meet these requirements, Eun-ji decides to leverage a Spiking Neural Network 
 
 #### What does she have?
 
-After estimating her potential resource usage and required connectivity, Eun-ji has selected an [Ultra96-V2] development board. She has set up the onboard software to utilize an attached low-bandwidth radio to communicate data back and forth with other nodes and the ranger base.
+After estimating her potential resource usage and required connectivity, Eun-ji has selected an [Ultra96-V2](https://www.avnet.com/wps/portal/us/products/avnet-boards/avnet-board-families/ultra96-v2/) development board. She has set up the onboard software to utilize an attached low-bandwidth radio to communicate data back and forth with other nodes and the ranger base.
 
 #### What should her workflow look like?
 
