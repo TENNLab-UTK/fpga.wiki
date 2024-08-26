@@ -138,7 +138,7 @@ Eun-ji's workflow could thus be broken down into the following arcs.
 2. "Pack" that processor in an intermediate format that includes the FPGA image and metadata (hopefully just the original network JSON suffices for the latter).
 3. If the changes in the spike processor create device tree changes, it will almost certainly require reconfiguration of the onboard system. This should probably be avoided if at all possible.
 4. "Unpack" the processor in the *runtime environment* (load the bitstream and communication schema).
-5. Use the unpacked processor with the standard `apply_spikes`, `run`, and `clear_activity` API calls. **This arc would work in the exact same way as the workflows for Hanna and Renato.**
+5. Use the unpacked processor with the standard `apply_spike()`, `run()`, and `clear_activity()` API calls. **This arc would work in the exact same way as the workflows for Hanna and Renato.**
 
 This would allow maximum re-use of API code and minimize the number of necessary steps in a portable way. Technically, steps 2 and 4 could be automated, but it would rely on Eun-ji having her system set up in a certain way, and it offers little time savings benefit to justify that cost.
 
