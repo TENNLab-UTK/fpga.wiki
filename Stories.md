@@ -56,7 +56,7 @@ The typical primary goal of these users: **solve a problem in the "real world" w
 
 With a good grasp of the various neuromorphic technology personas, we can proceed to tell some stories about their neuromorphic journeys.
 
-### Hanna the Hobbyist and Her Harmonica
+### Hanna the Hobbyist and her Harmonica
 
 #### Who is she?
 
@@ -82,7 +82,7 @@ Hanna should simply need to connect the board to her workstation via USB, instal
 
 We are *mostly* there in terms of pipeline (but not that particular hardware support). Currently Hanna would be able to perform the proof of concept, but would have to manually open the EDA tool to examine power estimates and resource utilization.
 
-### Renato the Researcher and His RISP-brained Rulers
+### Renato the Researcher and his RISP-brained Rulers
 
 (The following may be a stretch as this author is not a proper researcher.)
 
@@ -112,7 +112,7 @@ What Renato does not have is *time*. Like Hanna's workflow, his should largely b
 
 In a word, **no**. We need a way of moving data through our existing AXI-Stream processor via PCIe. @BGull00 is currently working on the first cut of a Direct Memory Access interface, but it is primarily for on-SoC AXI bus data movement. Additionally, what we need to do for a cross-platform solution to this problem remains to be discussed. The cloud-based compute option is not even in its infancy; it has barely been conceived.
 
-### Eun-ji the Engineer and Her Eagle Sanctuary Monitor
+### Eun-ji the Engineer and her Eagle Sanctuary Monitor
 
 #### Who is she?
 
