@@ -1,8 +1,8 @@
-# User Stories, Interfaces, and Pipelines, Oh My!
+# User Stories, Interfaces, and Workflows, Oh My!
 
 Before we invest too deeply in the architecture of the current system, I want us to take a moment and think through workflows from a user-centered perspective.
 
-Q: Is this going to be a scrum thing? You said "user stories" and "pipelines", *shudder*.
+Q: Is this going to be a scrum thing? You said "user stories", *shudder*.
 
 A: Sort of, but not really. I am using "Agile words" to ensure what we are producing matches the people we envision using it, even if that includes ourselves.
 
@@ -145,3 +145,31 @@ This would allow maximum re-use of API code and minimize the number of necessary
 #### Are we there yet? What's missing?
 
 **Not really.** As mentioned above, a first draft of AXI DMA is in progress. However, it is still to be determined how we can accomplish this in a way that is at least cross-platform. It may or may not be possible to do so in a way that is platforms-agnostic, the difference being whether supporting additional platforms or vendors requires additional features. We do not yet have a way to pack and unpack processors, but this writing exercise has elucidated the need for that functionality.
+
+## Hardware Interfaces
+
+### UART
+
+This is alive and well, fully functional for the hobbyist or student. It will probably be the best for testing of more complicated networks as well until we have PCIe DMA communication (and PCIe-based hardware) in hand.
+
+### AXI DMA
+
+@BGull00 is hard at work on this, and the sims thus far look promising. I think the challenge to integrating with this repo may be that we need to prioritize a build strategy which avoids device tree changes and lets the communication schema be easily communicated or deduced from the network JSON.
+
+### PCIe DMA
+
+This interface is still being planned, and will be crucial for any attempt at FPGA-accelerated cloud containers.
+
+## Software Workflow(s) Steps
+
+### Building
+
+This workflow is functional for our canary board, the Basys3. We should add more EDA tools to this flow and work out the particulars that will allow this to be a truly universal tool.
+
+### Pack/Unpack
+
+This has not yet been implemented, but has just recently been identified as a crucial feature for SoC-based user stories.
+
+### Running
+
+This part of the workflow should be completely platform-agnostic. It is currently possible to interface with processors at runtime in other languages or with other hardware cores.
