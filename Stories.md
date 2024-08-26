@@ -111,3 +111,37 @@ What Renato does not have is *time*. Like Hanna's workflow, his should largely b
 #### Are we there yet? What's missing?
 
 In a word, **no**. We need a way of moving data through our existing AXI-Stream processor via PCIe. @BGull00 is currently working on the first cut of a Direct Memory Access interface, but it is primarily for on-SoC AXI bus data movement. Additionally, what we need to do for a cross-platform solution to this problem remains to be discussed. The cloud-based compute option is not even in its infancy; it has barely been conceived.
+
+### Eun-ji the Engineer and Her Eagle Sanctuary Monitor
+
+#### Who is she?
+
+Eun-ji is an experienced engineer in the field of wildlife conservation. She has a solid background in both hardware and software development, with a particular focus on low-power, edge computing solutions. Eun-ji understands the challenges of deploying systems in remote environments, where power is scarce and connectivity is limited. She is not particularly well-versed in neuromorphic computing but sees its potential for intelligent, low-power monitoring systems.
+
+#### What is she trying to do?
+
+Eun-ji has been tasked with developing a prototype monitoring system for an eagle sanctuary located in a remote, mountainous region. The system needs to track the movements and behaviors of the eagles using audio cues, and also detect human presence, potentially assisting in prevention of poaching and tracking of sanctuary workers for safety. Given the sanctuary's isolation and the importance of real-time data, the system must operate independently at the edge, processing large amounts of audio data to track the behavior of the eagles and apprise rangers to any human activity.
+
+To meet these requirements, Eun-ji decides to leverage a Spiking Neural Network (SNN) implemented on an SoC-based edge device. The SNN will process audio data from microphone arrays directly attached to each monitoring station, identifying eagle calls, footsteps, voices, etc., and collaborating with other station networks to associate data and improve localization.
+
+#### What does she have?
+
+After estimating her potential resource usage and required connectivity, Eun-ji has selected an [Ultra96-V2] development board. She has set up the onboard software to utilize an attached low-bandwidth radio to communicate data back and forth with other nodes and the ranger base.
+
+#### What should her workflow look like?
+
+Eun-ji's workflow may involve more effort from her to integrate the spike processor into her particular solution, due to the multiple layers in her particular technology stack, and the *divergence of build and run environments*. In this case, as she's not (yet) integrating the spike processor into a deeper RTL design, she would likely want to leverage the existing API to apply spikes and run the neuroprocessor.
+
+Eun-ji's workflow could thus be broken down into the following arcs.
+
+1. In the *build environment*, train and test networks in software simulation, then "load" network onto a processor. **This arc would work in the exact same way as the workflows for Hanna and Renato.**
+2. "Pack" that processor in an intermediate format that includes the FPGA image and metadata (hopefully just the original network JSON suffices for the latter).
+3. If the changes in the spike processor create device tree changes, it will almost certainly require reconfiguration of the onboard system. This should probably be avoided if at all possible.
+4. "Unpack" the processor in the *runtime environment* (load the bitstream and communication schema).
+5. Use the unpacked processor with the standard `apply_spikes`, `run`, and `clear_activity` API calls. **This arc would work in the exact same way as the workflows for Hanna and Renato.**
+
+This would allow maximum re-use of API code and minimize the number of necessary steps in a portable way. Technically, steps 2 and 4 could be automated, but it would rely on Eun-ji having her system set up in a certain way, and it offers little time savings benefit to justify that cost.
+
+#### Are we there yet? What's missing?
+
+**Not really.** As mentioned above, a first draft of AXI DMA is in progress. However, it is still to be determined how we can accomplish this in a way that is at least cross-platform. It may or may not be possible to do so in a way that is platforms-agnostic, the difference being whether supporting additional platforms or vendors requires additional features. We do not yet have a way to pack and unpack processors, but this writing exercise has elucidated the need for that functionality.
