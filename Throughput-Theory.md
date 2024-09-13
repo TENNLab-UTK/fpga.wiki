@@ -23,7 +23,7 @@ _This actually brings to light a pretty important flaw in the Dispatch Source: i
 
 ## Communication Limitations
 
-The interface limitations are a multiplier: the number of clock cycles to send or receive a packet of a given type, represented by $$p$$ with subscripts. Note unlike activity level, packet sizes correspond to processor type. Use the `packet-vis` tool and baud rates to approximate this. For 8N1 UART, see below:
+The interface limitations create a multiplier: the number of clock cycles to send or receive a packet of a given type, represented by $$p$$ with subscripts. Note unlike activity level, packet sizes correspond to processor type. Use the `packet-vis` tool and baud rates to approximate this. For 8N1 UART, see below:
 
 $$
 p = f_\textrm{clk}\frac{\textrm{packet\\_size\\_bytes}}{10 \cdot \textrm{baud\\_rate}}
@@ -31,8 +31,10 @@ $$
 
 SISO: fairly simple, bound by the worst case packet, $$O(max(p_\textrm{inp}, p_\textrm{out}))$$
 
-DIDO: complex as it depends on both the worst case packet but also the activity-weighted sum of packet sizes (would be $$\textrm{max}$$, but the aforementioned flaw applies), $$O(p_\textrm{inp} * n_\textrm{inp} + p_\textrm{out} * n_\textrm{out} + \textrm{max}(p_\textrm{inp}, p_\textrm{out}))$$
-
-DISO: $$O(p_\textrm{inp} * n_\textrm{inp} + \textrm{max}(p_\textrm{inp}, p_\textrm{out}))$$
-
 SIDO: $$O(p_\textrm{out} * n_\textrm{out} + \textrm{max}(p_\textrm{out}, p_\textrm{inp}))$$
+
+DIDO: complex as it depends on both the worst case packet but also the activity-weighted sum of packet sizes (would be $$\textrm{max}$$, but the aforementioned flaw applies), $$O(p_\textrm{inp} * n_\textrm{inp} + p_\textrm{out} * n_\textrm{out} + \textrm{max}(p_\textrm{inp} * \textrm{min}(n_\textrm{inp}, 1), p_\textrm{out}))$$
+
+DISO: $$O(p_\textrm{inp} * n_\textrm{inp} + \textrm{max}(p_\textrm{inp} * \textrm{min}(n_\textrm{inp}, 1), p_\textrm{out}))$$
+
+_Note the term_ $$p_\textrm{inp} * \textrm{min}(n_\textrm{inp}, 1)$$ _as opposed to simply_ $$p_\textrm{inp}$$ _is due to the Dispatch Source's ability to create multiple runs from a single packet when the input spike activity_ $$n_\textrm{inp} < 1$$.
